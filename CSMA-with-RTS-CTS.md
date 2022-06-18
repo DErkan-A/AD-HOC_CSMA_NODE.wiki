@@ -1,4 +1,6 @@
-The MAC controller basically only uses 1 function, handle_frame, to decide on everything. from_top and from_bottom functions add messages to 2 different queues. Namely, framequeue for messages to be sent (From TOP) and received_framequeue for messages received (from BOTTOM).
+CSMA with RTS/CTS is a MAC protocol that uses everything regular CSMA uses and adds 2 new messages on top: RTS and CTS. Before sending large packets senders transmit an RTS packet, if the receiver replies with a CTS packet Data transmission starts. Every node that hears RTS, CTS, or DATA packets refrains from sending packets until the sender's transmission is complete. Exactly how long to wait when an RTS, CTS, or DATA packet is sensed is in the NAV (Network allocation vector).
+
+The MAC controller implemented from CSMA with RTS/CTS basically only uses 1 function, handle_frame, to decide on everything. from_top and from_bottom functions add messages to 2 different queues. Namely, framequeue for messages to be sent (From TOP) and received_framequeue for messages received (from BOTTOM).
 
 Handle_frame has 3 major parts. It firsts checks if a message has been received If so it enters Receive Logic.
 
