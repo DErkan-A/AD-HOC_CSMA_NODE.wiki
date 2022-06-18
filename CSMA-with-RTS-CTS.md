@@ -24,3 +24,22 @@ If the channel is idle controller checks the size of the payload message. If the
 In addition to all this, a re-transmission method is in place. Every frame has a set amount chances of being sent. If the re-transmission count reaches maximum without receiving an ACK, the frame is dropped.
 
 The controller continuously calls the handle_frame function by registering it as a new Event type and queuing this event while exiting handle_frame.
+
+Every parameter except for DIFS is configurable with the "MacCsmaRTS\_CTS\_ConfigurationParameters" class as in the regular CSMA. This class contains
+
+* Slot time
+* NAV(RTS)
+* NAV(CTS)
+* NAV(DATA)
+* message threshold
+* CCA threshold for CSMA
+
+These parameters are used in the initialization of the MAC layer, they do not change in the runtime.
+
+Of course, these are not the only parameters. Notably, there are:
+* Max retry count for messages
+* Contention backoff exponent
+* Initial Backoff exponent
+* Max Backoff exponent
+
+These parameters are not included in the configuration class but they are soft-coded so they can easily be added.
